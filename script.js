@@ -1,6 +1,3 @@
-// Essa lista funciona como a "prateleira" da loja: tudo que pode aparecer para o cliente comprar fica aqui.
-// Para mudar um produto, edite nome, preco, descricao ou imagem aqui.
-// No preco, use apenas numero e ponto nos centavos. Exemplo: preco: 199.90
 const produtos = [
   {
     nome: "AMD Ryzen 7 9800X3D",
@@ -127,7 +124,6 @@ const listaCarrinho = document.getElementById("lista-carrinho");
 const totalCarrinho = document.getElementById("total-carrinho");
 const quantidadeItens = document.getElementById("quantidade-itens");
 
-// Essa função transforma um número comum em preço no formato brasileiro, como R$ 129,90.
 function formatarMoeda(valor) {
   return valor.toLocaleString("pt-BR", {
     style: "currency",
@@ -135,15 +131,11 @@ function formatarMoeda(valor) {
   });
 }
 
-// Essa função monta a vitrine na tela usando os produtos cadastrados no array produtos.
 function exibirProdutos() {
-  // Antes de desenhar os produtos, a área é limpa para evitar conteúdo duplicado.
   listaProdutos.innerHTML = "";
 
-  // O slice cria uma cópia da lista, deixando a lista original protegida.
   const produtosExibidos = produtos.slice();
 
-  // Para cada produto, o código cria um card visual com imagem, nome, descrição, preço e botão.
   produtosExibidos.forEach((produto, indice) => {
     const card = document.createElement("article");
     card.className = "produto-card";
@@ -156,47 +148,35 @@ function exibirProdutos() {
         <h3>${produto.nome}</h3>
         <p class="descricao-produto">${produto.descricao}</p>
         <p class="preco">${formatarMoeda(produto.preco)}</p>
-        <!-- Quando clicar, o índice diz exatamente qual produto precisa entrar no carrinho. -->
         <button class="botao-adicionar" onclick="adicionarProduto(${indice})">
           Adicionar
         </button>
       </div>
     `;
 
-    // Depois de pronto, o card é colocado dentro da área de produtos do HTML.
     listaProdutos.appendChild(card);
   });
 }
 
-// Essa função é chamada quando o usuário aperta o botão "Adicionar".
 function adicionarProduto(indice) {
-  // O produto escolhido entra no carrinho usando a posição dele na lista de produtos.
   carrinho.push(produtos[indice]);
 
-  // Depois de adicionar, a tela do carrinho precisa ser redesenhada com os novos dados.
   atualizarCarrinho();
 }
 
-// Essa função remove um item específico do carrinho.
 function removerProduto(indice) {
-  // O splice apaga 1 item do carrinho a partir da posição recebida.
   carrinho.splice(indice, 1);
 
-  // Depois de remover, a tela também precisa ser atualizada.
   atualizarCarrinho();
 }
 
-// Essa função cuida de deixar o carrinho sempre atualizado na tela.
 function atualizarCarrinho() {
-  // Primeiro limpa a lista visual para montar tudo de novo com as informações atuais.
   listaCarrinho.innerHTML = "";
 
-  // Se não houver nenhum produto, aparece uma mensagem simples para o usuário.
   if (carrinho.length === 0) {
     listaCarrinho.innerHTML = '<p class="carrinho-vazio">Seu carrinho está vazio.</p>';
   }
 
-  // Para cada produto no carrinho, o código cria uma linha com imagem, textos, preço e botão de remover.
   carrinho.forEach((produto, indice) => {
     const item = document.createElement("article");
     item.className = "item-carrinho";
@@ -208,26 +188,20 @@ function atualizarCarrinho() {
         <p class="descricao-carrinho">${produto.descricao}</p>
         <p class="preco-carrinho">${formatarMoeda(produto.preco)}</p>
       </div>
-      <!-- O índice aqui indica qual item do carrinho será removido. -->
       <button class="botao-remover" onclick="removerProduto(${indice})" aria-label="Remover ${produto.nome}">
         &times;
       </button>
     `;
 
-    // O item montado é colocado dentro da lista do carrinho.
     listaCarrinho.appendChild(item);
   });
 
-  // O reduce soma o preço de todos os produtos que estão dentro do carrinho.
   const total = carrinho.reduce((soma, produto) => soma + produto.preco, 0);
 
-  // Atualiza o valor total na tela já formatado como dinheiro.
   totalCarrinho.textContent = formatarMoeda(total);
 
-  // Atualiza a quantidade de itens e troca entre "item" e "itens" automaticamente.
   quantidadeItens.textContent = `${carrinho.length} ${carrinho.length === 1 ? "item" : "itens"}`;
 }
 
-// Quando a página abre, os produtos aparecem e o carrinho começa atualizado.
 exibirProdutos();
 atualizarCarrinho();
