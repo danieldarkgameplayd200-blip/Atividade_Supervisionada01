@@ -118,10 +118,10 @@ const produtos = [
   }
 ];
 
-// O carrinho começa vazio e vai recebendo os produtos que o usuário escolher.
+
 const carrinho = [];
 
-// Aqui o JavaScript guarda atalhos para partes importantes do HTML, para conseguir mexer nelas depois.
+
 const listaProdutos = document.getElementById("lista-produtos");
 const listaCarrinho = document.getElementById("lista-carrinho");
 const totalCarrinho = document.getElementById("total-carrinho");
@@ -198,7 +198,7 @@ function atualizarCarrinho() {
 
   // Para cada produto no carrinho, o código cria uma linha com imagem, textos, preço e botão de remover.
   carrinho.forEach((produto, indice) => {
-    const item = document.createElement("div");
+    const item = document.createElement("article");
     item.className = "item-carrinho";
 
     item.innerHTML = `
